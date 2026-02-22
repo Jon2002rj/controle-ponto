@@ -1,0 +1,70 @@
+﻿/* Global readability over background image */
+.card {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(1px);
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+.btn {
+    white-space: normal;
+}
+
+/* Mobile-first adjustments */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+    }
+
+    .container {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+
+    .container.mt-5,
+    .container.mb-5 {
+        margin-top: 1rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .card {
+        padding: 1rem !important;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    .row.g-3 > [class*="col-"],
+    .row.g-3 > [class*="col-md-"],
+    .row.g-3 > [class*="col-lg-"] {
+        width: 100%;
+    }
+
+    .col-auto {
+        width: 100%;
+    }
+
+    .d-flex.justify-content-between,
+    .d-flex.justify-content-between.align-items-center {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0.6rem !important;
+    }
+
+    .d-flex.gap-2 {
+        flex-wrap: wrap;
+    }
+
+    .d-flex.gap-2 .btn,
+    .d-flex.gap-2 form,
+    .d-flex.gap-2 form .btn {
+        width: 100%;
+    }
+
+    .table {
+        font-size: 0.88rem;
+    }
+}

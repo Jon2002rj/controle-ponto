@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADM | Ajustes de Ponto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<style>
+        body {
+            min-height: 100vh;
+            background-image: url('{{ url_for('static', filename='img/fundo.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Ajustes Manuais de Ponto</h3>
+        <div class="d-flex gap-2">
+            <a href="/admin/funcionarios" class="btn btn-outline-secondary">Funcionarios</a>
+            <a href="/admin/relatorio" class="btn btn-outline-primary">Relatorios</a>
+            <a href="/logout" class="btn btn-outline-danger">Sair</a>
+        </div>
+    </div>
+
+    {% if sucesso %}
+    <div class="alert alert-success">Ajuste aplicado com sucesso.</div>
+    {% endif %}
+    {% if erro %}
+    <div class="alert alert-danger">{{ erro }}</div>
+    {% endif %}
+
+    <div class="card shadow-sm p-4 mb-4">
+        <form method="GET" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label" for="funcionario_id">Funcionario</label>
+                <select class="form-select" id="funcionario_id" name="funcionario_id">
+                    {% for f in funcionarios %}
+                    <option value="{{ f.id }}" {% if funcionario_id == f.id %}selected{% endif %}>{{ f.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="data">Data</label>
+                <input type="date" class="form-control" id="data" name="data" value="{{ data }}">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">Carregar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h5 class="mb-3">Adicionar registro</h5>
+        <form method="POST" class="row g-3 align-items-end">
+            <input type="hidden" name="acao" value="adicionar">
+            <input type="hidden" name="funcionario_id" value="{{ funcionario_id }}">
+            <input type="hidden" name="data" value="{{ data }}">
+            <div class="col-md-4">
+                <label class="form-label" for="hora">Hora</label>
+                <input type="time" step="1" class="form-control" id="hora" name="hora" required>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-success">Adicionar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <h5 class="mb-3">
+            {% if funcionario_nome %}
+            Registros de {{ funcionario_nome }} em {{ data }}
+            {% else %}
+            Registros
+            {% endif %}
+            {% if saldo %}
+            <span class="ms-2 badge {% if '-' in saldo %}text-bg-danger{% else %}text-bg-success{% endif %}">
+                Saldo do dia: {{ saldo }}
+            </span>
+            {% endif %}
+        </h5>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Hora</th>
+                        <th>Acoes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in registros %}
+                    <tr>
+                        <td>{{ r.tipo }}</td>
+                        <td>
+                            <form method="POST" class="d-flex gap-2">
+                                <input type="hidden" name="acao" value="atualizar">
+                                <input type="hidden" name="funcionario_id" value="{{ funcionario_id }}">
+                                <input type="hidden" name="data" value="{{ data }}">
+                                <input type="hidden" name="registro_id" value="{{ r.id }}">
+                                <input type="time" step="1" name="hora" class="form-control form-control-sm" value="{{ r.hora }}" required>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Salvar hora</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="POST" onsubmit="return confirm('Excluir este registro?');">
+                                <input type="hidden" name="acao" value="excluir">
+                                <input type="hidden" name="funcionario_id" value="{{ funcionario_id }}">
+                                <input type="hidden" name="data" value="{{ data }}">
+                                <input type="hidden" name="registro_id" value="{{ r.id }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">Sem registros para esta data.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
